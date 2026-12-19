@@ -1,0 +1,40 @@
+in Debian machine:- 
+
+------- attache the disk----50MB
+
+
+-------sudo mkfs.ext4 /dev/sdb
+
+-------sudo mount /dev/sdb /mnt
+
+
+-------scp image 
+
+
+-------cp image-name /mnt
+
+
+-------sudo rm -r /mnt/*
+
+kali -----
+
+
+----- sudo dd if=/dev/sdb | pv | dd of=Dhanraj.img 
+
+----- sudo xxd dhanraj.img | grep ffd8
+
+
+------ sudo xxd dhanraj.img | grep ffd9
+
+
+
+
+
+bc
+ibase=16
+xxd -s 47642 img.img
+dd if=dhanraj.img skip=65485 bs=1 count=636 of=kd.jpeg
+
+
+
+sudo dd if=/dev/zero |pv| of=/dev/sdb
